@@ -72,6 +72,11 @@ class PortfolioApp {
             btn.addEventListener('click', this.handleTabClick.bind(this));
         });
         
+        // Blog filter events
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', this.handleBlogFilter.bind(this));
+        });
+        
         // Resume download event
         const downloadBtn = document.getElementById('downloadResume');
         if (downloadBtn) {
@@ -313,6 +318,47 @@ class PortfolioApp {
         if (targetTab) {
             targetTab.classList.add('active');
         }
+    }
+
+    handleBlogFilter(e) {
+        const filterBtn = e.target;
+        const filter = filterBtn.getAttribute('data-filter');
+        
+        // Update active filter button
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        filterBtn.classList.add('active');
+        
+        // Filter blog cards
+        const blogCards = document.querySelectorAll('.blog-card');
+        
+        blogCards.forEach(card => {
+            const category = card.getAttribute('data-category');
+            
+            if (filter === 'all' || category === filter) {
+                card.classList.remove('hidden');
+                card.classList.add('visible');
+                card.style.display = 'block';
+            } else {
+                card.classList.remove('visible');
+                card.classList.add('hidden');
+                setTimeout(() => {
+                    if (card.classList.contains('hidden')) {
+                        card.style.display = 'none';
+                    }
+                }, 300);
+            }
+        });
+        
+        // Add animation delay for visible cards
+        setTimeout(() => {
+            const visibleCards = document.querySelectorAll('.blog-card.visible');
+            visibleCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.classList.add('animate');
+            });
+        }, 100);
     }
 
     downloadResume() {

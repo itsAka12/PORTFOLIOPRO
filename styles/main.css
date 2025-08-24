@@ -1667,3 +1667,293 @@ section:nth-child(odd) {
   bottom: 25%;
   animation: gridPulse 3s ease-in-out infinite 3s;
 }
+
+/* Hobbies Section */
+.hobbies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-6);
+}
+
+.hobby-card {
+  background: var(--bg-tertiary);
+  border: var(--border-tech);
+  border-radius: var(--tech-border-radius);
+  padding: var(--tech-padding);
+  text-align: center;
+  transition: var(--transition-normal);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.hobby-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+  transition: var(--transition-normal);
+}
+
+.hobby-card:hover::before {
+  left: 100%;
+}
+
+.hobby-card:hover {
+  transform: translateY(-8px) scale(var(--tech-hover-scale));
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+  border-color: var(--primary-color);
+}
+
+.hobby-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  background: var(--gradient-primary);
+  border-radius: 50%;
+  margin: 0 auto var(--spacing-4);
+  font-size: var(--font-size-2xl);
+  color: var(--white);
+  box-shadow: var(--shadow-glow);
+  transition: var(--transition-normal);
+}
+
+.hobby-card:hover .hobby-icon {
+  transform: scale(1.1) rotate(10deg);
+  box-shadow: var(--shadow-glow), 0 0 40px rgba(0, 212, 255, 0.4);
+}
+
+.hobby-card h3 {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  margin-bottom: var(--spacing-3);
+  color: var(--text-primary);
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hobby-card p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  font-size: var(--font-size-base);
+}
+
+/* Blog Section */
+.blog {
+  background: var(--bg-secondary);
+}
+
+.blog-filters {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-4);
+  margin-bottom: var(--spacing-12);
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: var(--spacing-3) var(--spacing-6);
+  background: transparent;
+  color: var(--text-secondary);
+  border: var(--border-tech);
+  border-radius: var(--tech-border-radius);
+  cursor: pointer;
+  transition: var(--transition-normal);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+}
+
+.filter-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--gradient-primary);
+  transition: var(--transition-normal);
+  z-index: -1;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  color: var(--white);
+  border-color: var(--primary-color);
+  box-shadow: var(--shadow-glow);
+}
+
+.filter-btn.active::before,
+.filter-btn:hover::before {
+  left: 0;
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: var(--spacing-8);
+}
+
+.blog-card {
+  background: var(--bg-tertiary);
+  border: var(--border-tech);
+  border-radius: var(--tech-border-radius);
+  overflow: hidden;
+  transition: var(--transition-normal);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  position: relative;
+}
+
+.blog-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(0, 212, 255, 0.1), rgba(255, 107, 107, 0.1));
+  opacity: 0;
+  transition: var(--transition-normal);
+  pointer-events: none;
+}
+
+.blog-card:hover {
+  transform: translateY(-10px) scale(var(--tech-hover-scale));
+  box-shadow: var(--shadow-xl), var(--shadow-glow);
+  border-color: var(--primary-color);
+}
+
+.blog-card:hover::after {
+  opacity: 1;
+}
+
+.blog-image {
+  position: relative;
+  height: 200px;
+  background: var(--bg-primary);
+  overflow: hidden;
+}
+
+.blog-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: var(--font-size-4xl);
+  color: var(--text-muted);
+  background: var(--gradient-primary);
+  background-size: 400% 400%;
+  animation: gradientShift 3s ease infinite;
+}
+
+.blog-placeholder i {
+  color: var(--white);
+  opacity: 0.8;
+}
+
+.blog-category {
+  position: absolute;
+  top: var(--spacing-3);
+  right: var(--spacing-3);
+  background: var(--gradient-accent);
+  color: var(--white);
+  padding: var(--spacing-1) var(--spacing-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: var(--shadow-md);
+}
+
+.blog-content {
+  padding: var(--spacing-6);
+}
+
+.blog-title {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  margin-bottom: var(--spacing-3);
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.blog-excerpt {
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-4);
+  line-height: 1.6;
+  font-size: var(--font-size-base);
+}
+
+.blog-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+}
+
+.blog-date {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+
+.blog-date::before {
+  content: '\f073';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  color: var(--primary-color);
+}
+
+.blog-read-time {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  background: var(--bg-secondary);
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+.blog-read-time::before {
+  content: '\f017';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  color: var(--accent-color);
+}
+
+/* Blog filtering animation */
+.blog-card.hidden {
+  opacity: 0;
+  transform: scale(0.8);
+  transition: var(--transition-normal);
+}
+
+.blog-card.visible {
+  opacity: 1;
+  transform: scale(1);
+  transition: var(--transition-normal);
+}
+
+/* Additional animations */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
