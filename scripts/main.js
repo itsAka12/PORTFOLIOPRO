@@ -153,6 +153,15 @@ class PortfolioApp {
         });
     }
 
+    animateProgressBars() {
+        const progressBars = document.querySelectorAll('#skills .skill-progress');
+        progressBars.forEach(bar => {
+            const targetWidth = bar.getAttribute('data-width');
+            bar.style.width = targetWidth + '%';
+        });
+    }
+    
+
     handleScroll() {
         const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
         
